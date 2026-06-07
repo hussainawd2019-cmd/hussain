@@ -1,0 +1,1889 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>نبراس — منصة تعليمية للمنهج السوداني</title>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800;900&family=Cairo:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+<style>
+/* ═══════════════════════════════════════════════
+   NABRAS — INVESTOR PITCH SITE
+   Desktop-First Design
+═══════════════════════════════════════════════ */
+
+:root {
+  --navy:       #0D1B2A;
+  --navy-mid:   #1A2E45;
+  --blue:       #1B4F72;
+  --gold:       #D4A017;
+  --gold-light: #F0C040;
+  --white:      #FFFFFF;
+  --off-white:  #F4F6F8;
+  --gray:       #7F8C8D;
+  --light-gray: #E8ECF0;
+  --green:      #1A7A4A;
+  --red:        #C0392B;
+
+  --sidebar-w:  220px;
+  --radius:     12px;
+}
+
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+html { scroll-behavior: smooth; font-size: 16px; }
+
+body {
+  font-family: 'Cairo', 'Tajawal', sans-serif;
+  background: var(--navy);
+  color: var(--white);
+  overflow-x: hidden;
+  display: flex;
+}
+
+/* ═══ SIDEBAR ═══ */
+.sidebar {
+  position: fixed;
+  top: 0; right: 0;
+  width: var(--sidebar-w);
+  height: 100vh;
+  background: #060e17;
+  border-left: 1px solid rgba(212,160,23,0.15);
+  display: flex;
+  flex-direction: column;
+  padding: 2rem 0;
+  z-index: 200;
+  overflow-y: auto;
+}
+
+.sidebar-logo {
+  font-size: 2rem;
+  font-weight: 900;
+  color: var(--gold);
+  text-align: center;
+  padding: 0 1.5rem 2rem;
+  border-bottom: 1px solid rgba(212,160,23,0.15);
+  letter-spacing: 1px;
+}
+
+.sidebar-nav {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding: 1.5rem 0;
+  gap: 0.2rem;
+}
+
+.nav-item {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  padding: 0.65rem 1.5rem;
+  text-decoration: none;
+  color: rgba(255,255,255,0.5);
+  font-size: 0.85rem;
+  font-weight: 500;
+  transition: all 0.2s;
+  border-right: 3px solid transparent;
+  position: relative;
+}
+
+.nav-item:hover {
+  color: var(--gold-light);
+  background: rgba(212,160,23,0.06);
+}
+
+.nav-item.active {
+  color: var(--gold);
+  border-right-color: var(--gold);
+  background: rgba(212,160,23,0.08);
+}
+
+.nav-dot {
+  width: 7px; height: 7px;
+  border-radius: 50%;
+  background: currentColor;
+  flex-shrink: 0;
+  transition: transform 0.2s;
+}
+
+.nav-item.active .nav-dot { transform: scale(1.4); }
+
+.sidebar-footer {
+  padding: 1.5rem;
+  font-size: 0.75rem;
+  color: var(--gray);
+  text-align: center;
+  border-top: 1px solid rgba(255,255,255,0.06);
+}
+
+/* ═══ MAIN CONTENT ═══ */
+.main-content {
+  margin-right: var(--sidebar-w);
+  flex: 1;
+  min-height: 100vh;
+}
+
+/* ═══ SECTIONS ═══ */
+.section {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.section-dark  { background: var(--navy); }
+.section-light { background: var(--off-white); color: var(--navy); }
+.section-alt   { background: #e8edf2; color: var(--navy); }
+.section-closing { background: var(--navy); }
+
+.section-inner {
+  width: 100%;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 5rem 4rem;
+}
+
+/* ── Section Header ── */
+.section-header {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 3rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid rgba(0,0,0,0.08);
+}
+.section-dark .section-header { border-bottom-color: rgba(255,255,255,0.08); }
+
+.sec-num {
+  width: 44px; height: 44px;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-weight: 900; font-size: 1rem;
+  flex-shrink: 0;
+}
+.gold-bg { background: var(--gold); color: var(--navy); }
+.red-bg  { background: var(--red);  color: var(--white); }
+
+.sec-title {
+  font-size: 2.2rem;
+  font-weight: 800;
+  color: var(--gold);
+}
+.section-light .sec-title,
+.section-alt   .sec-title { color: var(--navy); }
+
+.section-intro {
+  font-size: 1rem;
+  color: rgba(255,255,255,0.7);
+  margin-bottom: 2rem;
+  max-width: 700px;
+  line-height: 1.8;
+}
+
+/* ═══ HERO ═══ */
+.hero-section {
+  justify-content: center;
+  text-align: center;
+  flex-direction: column;
+  padding: 2rem;
+}
+
+.gold-strip {
+  position: absolute;
+  right: 0; top: 0;
+  width: 6px; height: 100%;
+  background: var(--gold);
+}
+
+.hero-glow {
+  position: absolute;
+  width: 700px; height: 700px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(27,79,114,0.4) 0%, transparent 65%);
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+
+.hero-inner { position: relative; z-index: 1; }
+
+.hero-eyebrow {
+  font-size: 0.82rem;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 1rem;
+  opacity: 0;
+  animation: fadeUp 0.7s 0.3s forwards;
+}
+
+.hero-title {
+  font-size: clamp(7rem, 14vw, 11rem);
+  font-weight: 900;
+  color: var(--gold);
+  line-height: 1;
+  margin-bottom: 1.2rem;
+  text-shadow: 0 0 100px rgba(212,160,23,0.25);
+  opacity: 0;
+  animation: fadeUp 0.7s 0.5s forwards;
+}
+
+.hero-subtitle {
+  font-size: clamp(1.2rem, 2.5vw, 1.8rem);
+  color: var(--white);
+  margin-bottom: 0.7rem;
+  opacity: 0;
+  animation: fadeUp 0.7s 0.7s forwards;
+}
+
+.hero-divider {
+  width: 100px; height: 3px;
+  background: var(--gold);
+  margin: 1.5rem auto;
+  opacity: 0;
+  animation: fadeUp 0.7s 0.9s forwards;
+}
+
+.hero-tagline {
+  font-size: 1rem;
+  color: var(--gold-light);
+  margin-bottom: 2rem;
+  opacity: 0;
+  animation: fadeUp 0.7s 1.1s forwards;
+}
+
+.hero-pills {
+  display: flex;
+  gap: 0.8rem;
+  justify-content: center;
+  flex-wrap: wrap;
+  opacity: 0;
+  animation: fadeUp 0.7s 1.3s forwards;
+}
+
+.pill {
+  padding: 0.45rem 1.2rem;
+  border-radius: 50px;
+  border: 1px solid rgba(212,160,23,0.4);
+  color: var(--gold-light);
+  font-size: 0.85rem;
+  background: rgba(212,160,23,0.06);
+}
+
+.scroll-hint {
+  position: absolute;
+  bottom: 2.5rem;
+  left: 50%;
+  transform: translateX(-50%);
+  color: var(--gray);
+  font-size: 0.8rem;
+  animation: bounce 2.5s ease-in-out infinite;
+}
+
+/* ═══ GRIDS ═══ */
+.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+.grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+
+/* ═══ CARDS (light bg) ═══ */
+.card {
+  background: var(--white);
+  border-radius: var(--radius);
+  padding: 2rem;
+  box-shadow: 0 2px 16px rgba(0,0,0,0.07);
+  border: 1px solid var(--light-gray);
+  transition: transform 0.22s, box-shadow 0.22s;
+}
+.card:hover { transform: translateY(-5px); box-shadow: 0 8px 28px rgba(0,0,0,0.12); }
+
+.card.accent-red { border-right: 5px solid var(--red); }
+
+.card-row { display: flex; align-items: center; gap: 0.8rem; margin-bottom: 0.8rem; }
+.card-icon    { font-size: 2.2rem; margin-bottom: 1rem; }
+.card-icon-sm { font-size: 1.6rem; }
+.card-title   { font-size: 1.05rem; font-weight: 700; color: var(--navy); margin-bottom: 0.5rem; }
+.card-body    { font-size: 0.9rem; color: var(--gray); line-height: 1.75; }
+
+/* ═══ CARDS (dark bg) ═══ */
+.card-dark {
+  background: var(--navy-mid);
+  border: 1px solid var(--blue);
+  border-radius: var(--radius);
+  padding: 2rem;
+  transition: transform 0.22s, border-color 0.22s;
+}
+.card-dark:hover { transform: translateY(-5px); border-color: var(--gold); }
+
+.num-badge {
+  width: 38px; height: 38px;
+  border-radius: 50%;
+  background: var(--gold);
+  color: var(--navy);
+  display: flex; align-items: center; justify-content: center;
+  font-weight: 900; font-size: 1.1rem;
+  margin-bottom: 1rem;
+}
+
+.card-title-gold  { font-size: 1.05rem; font-weight: 700; color: var(--gold); margin-bottom: 0.6rem; }
+.card-body-light  { font-size: 0.9rem; color: rgba(255,255,255,0.72); line-height: 1.75; }
+
+/* ═══ STATS ═══ */
+.stat-card {
+  background: var(--white);
+  border-radius: var(--radius);
+  padding: 2rem;
+  text-align: center;
+  box-shadow: 0 2px 16px rgba(0,0,0,0.07);
+  border-top: 5px solid var(--navy);
+}
+.stat-card.border-navy { border-top-color: var(--navy); }
+.stat-card.border-blue { border-top-color: var(--blue); }
+.stat-card.border-red  { border-top-color: var(--red);  }
+
+.stat-num { font-size: 3.2rem; font-weight: 900; color: var(--navy); }
+.stat-num.blue { color: var(--blue); }
+.stat-num.red  { color: var(--red); }
+.stat-label { font-size: 0.88rem; color: var(--gray); margin-top: 0.4rem; }
+
+.insight-box {
+  margin-top: 2rem;
+  padding: 1.4rem 2rem;
+  background: var(--navy);
+  border-radius: var(--radius);
+  color: var(--gold);
+  font-size: 1.05rem;
+  font-weight: 600;
+  text-align: center;
+}
+
+/* ═══ PACKAGES ═══ */
+.pkg-card {
+  border-radius: var(--radius);
+  padding: 2rem 1.5rem;
+  text-align: center;
+  color: var(--white);
+  box-shadow: 0 4px 24px rgba(0,0,0,0.18);
+  position: relative;
+  transition: transform 0.22s;
+}
+.pkg-card:hover { transform: translateY(-5px); }
+.pkg-blue  { background: var(--blue); }
+.pkg-navy  { background: var(--navy); border: 1px solid var(--gold); }
+.pkg-green { background: var(--green); }
+
+.pkg-badge {
+  position: absolute;
+  top: -12px; left: 50%;
+  transform: translateX(-50%);
+  background: var(--gold);
+  color: var(--navy);
+  font-size: 0.72rem;
+  font-weight: 800;
+  padding: 0.2rem 0.8rem;
+  border-radius: 50px;
+}
+
+.pkg-name  { font-size: 0.95rem; font-weight: 700; margin-bottom: 1rem; }
+.pkg-price { font-size: 2.6rem; font-weight: 900; color: var(--gold-light); margin-bottom: 0.5rem; }
+.pkg-desc  { font-size: 0.8rem; color: rgba(255,255,255,0.65); }
+
+/* ═══ SCENARIOS ═══ */
+.scenarios-wrap {
+  background: var(--white);
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: 0 2px 16px rgba(0,0,0,0.07);
+}
+
+.scenarios-title {
+  background: var(--navy);
+  color: var(--gold);
+  padding: 1rem 1.5rem;
+  font-weight: 700;
+  font-size: 0.95rem;
+}
+
+.scenario {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem 1.5rem;
+  border-bottom: 1px solid var(--light-gray);
+  gap: 1rem;
+  transition: background 0.15s;
+}
+.scenario:last-child { border-bottom: none; }
+.scenario:hover { background: var(--off-white); }
+
+.sc-right { display: flex; align-items: center; gap: 1rem; }
+.sc-icon  { font-size: 1.4rem; flex-shrink: 0; }
+.sc-label { font-weight: 700; font-size: 0.95rem; }
+.sc-sub   { font-size: 0.8rem; color: var(--gray); margin-top: 0.15rem; }
+.sc-val   { font-size: 0.9rem; color: var(--gray); text-align: left; white-space: nowrap; }
+.sc-val strong { color: var(--navy); }
+
+.sc-red   .sc-label { color: var(--red); }
+.sc-blue  .sc-label { color: var(--blue); }
+.sc-green .sc-label { color: var(--green); }
+
+/* ═══ BUDGET ═══ */
+.budget-wrap { width: 100%; }
+
+.budget-table {
+  width: 100%;
+  border-collapse: collapse;
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: 0 2px 16px rgba(0,0,0,0.2);
+}
+
+.budget-table thead tr { background: var(--gold); }
+.budget-table thead th {
+  padding: 1rem 1.5rem;
+  color: var(--navy);
+  font-weight: 800;
+  font-size: 0.95rem;
+  text-align: right;
+}
+.budget-table thead th:first-child { text-align: right; }
+.budget-table thead th:last-child  { text-align: left; }
+
+.budget-table tbody tr:nth-child(odd)  td { background: var(--navy-mid); }
+.budget-table tbody tr:nth-child(even) td { background: rgba(27,79,114,0.3); }
+
+.budget-table td {
+  padding: 0.9rem 1.5rem;
+  font-size: 0.95rem;
+}
+.budget-table tbody td:first-child { text-align: right; color: var(--white); }
+.budget-table tbody td:last-child  { text-align: left;  color: var(--gold-light); font-weight: 700; }
+
+.total-row td { background: var(--gold) !important; color: var(--navy) !important; font-weight: 900 !important; font-size: 1.05rem; }
+.total-row td:first-child { text-align: right; }
+.total-row td:last-child  { text-align: left; }
+
+.budget-note {
+  margin-top: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+.note-item {
+  font-size: 0.87rem;
+  color: rgba(255,255,255,0.6);
+  padding: 0.6rem 1rem;
+  background: rgba(255,255,255,0.04);
+  border-radius: 6px;
+  border-right: 3px solid var(--gold);
+}
+
+/* ═══ TIMELINE ═══ */
+.timeline {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  position: relative;
+}
+
+.tl-item {
+  display: flex;
+  align-items: stretch;
+  position: relative;
+  min-height: 100px;
+}
+
+.tl-phase {
+  width: 150px;
+  flex-shrink: 0;
+  background: var(--navy);
+  color: var(--gold);
+  font-weight: 700;
+  font-size: 0.9rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 1rem;
+  border-radius: var(--radius) 0 0 var(--radius);
+}
+
+.tl-connector {
+  width: 50px;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  background: var(--light-gray);
+}
+
+.tl-dot {
+  width: 16px; height: 16px;
+  border-radius: 50%;
+  background: var(--gold);
+  border: 3px solid var(--white);
+  box-shadow: 0 0 0 3px var(--gold);
+  z-index: 2;
+}
+
+.tl-content {
+  flex: 1;
+  background: var(--white);
+  padding: 1.5rem 2rem;
+  border-radius: 0 var(--radius) var(--radius) 0;
+  margin-bottom: 0.6rem;
+}
+
+.tl-item:not(:last-child) .tl-connector::after {
+  content: '';
+  position: absolute;
+  top: 50%; left: 50%;
+  transform: translateX(-50%);
+  width: 2px;
+  height: 100%;
+  background: var(--light-gray);
+}
+
+.tl-title  { font-weight: 700; color: var(--navy); font-size: 1.05rem; margin-bottom: 0.4rem; }
+.tl-detail { font-size: 0.88rem; color: var(--gray); line-height: 1.7; }
+
+/* ═══ TEAM ═══ */
+.team-card {
+  background: var(--white);
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: 0 2px 16px rgba(0,0,0,0.07);
+  transition: transform 0.22s, box-shadow 0.22s;
+}
+.team-card:hover { transform: translateY(-6px); box-shadow: 0 10px 30px rgba(0,0,0,0.12); }
+
+.team-top-bar { height: 5px; background: var(--gold); }
+
+.team-body {
+  padding: 2rem;
+  text-align: center;
+}
+
+.team-icon { font-size: 3rem; margin-bottom: 1rem; }
+.team-name { font-size: 1.15rem; font-weight: 800; color: var(--navy); }
+.team-role { font-size: 0.85rem; color: var(--gold); font-weight: 600; margin: 0.3rem 0 1rem; }
+.team-divider { width: 40px; height: 2px; background: var(--light-gray); margin: 0 auto 1rem; }
+.team-skills {
+  list-style: none;
+  font-size: 0.85rem;
+  color: var(--gray);
+  line-height: 2;
+}
+.team-skills li::before { content: '• '; color: var(--gold); }
+
+/* ═══ INVESTMENT ═══ */
+.invest-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2.5rem;
+  width: 100%;
+}
+
+.invest-amount-box {
+  text-align: center;
+  padding: 2.5rem 4rem;
+  background: var(--gold);
+  border-radius: var(--radius);
+  box-shadow: 0 8px 40px rgba(212,160,23,0.3);
+}
+
+.invest-num { font-size: 4rem; font-weight: 900; color: var(--navy); }
+.invest-sub { font-size: 1rem; color: var(--navy-mid); margin-top: 0.3rem; }
+
+.offer-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+  width: 100%;
+  max-width: 700px;
+}
+
+.offer-card {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1.2rem 1.5rem;
+  background: var(--navy-mid);
+  border: 1px solid var(--blue);
+  border-radius: var(--radius);
+  font-size: 0.95rem;
+  transition: border-color 0.2s, transform 0.2s;
+}
+.offer-card:hover { border-color: var(--gold); transform: translateX(-4px); }
+.offer-icon { font-size: 1.8rem; flex-shrink: 0; }
+
+/* ═══ CLOSING ═══ */
+.section-closing {
+  justify-content: center;
+  text-align: center;
+  flex-direction: column;
+}
+
+.closing-glow {
+  position: absolute;
+  width: 600px; height: 600px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(212,160,23,0.1) 0%, transparent 65%);
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+
+.closing-inner { position: relative; z-index: 1; }
+
+.closing-logo {
+  font-size: clamp(5rem, 12vw, 9rem);
+  font-weight: 900;
+  color: var(--gold);
+  text-shadow: 0 0 80px rgba(212,160,23,0.2);
+}
+
+.closing-tagline {
+  font-size: 1.4rem;
+  color: var(--white);
+  margin: 0.8rem 0 1.5rem;
+}
+
+.closing-divider {
+  width: 100px; height: 3px;
+  background: var(--gold);
+  margin: 0 auto 1.5rem;
+}
+
+.closing-quote {
+  font-size: 1rem;
+  color: var(--gold-light);
+  font-style: italic;
+  margin-bottom: 2rem;
+  max-width: 550px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.closing-ready {
+  font-size: 1.2rem;
+  color: var(--gray);
+}
+
+/* ═══ SCROLL REVEAL ═══ */
+.reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.55s ease, transform 0.55s ease;
+}
+.reveal.visible { opacity: 1; transform: translateY(0); }
+.d1 { transition-delay: 0.12s; }
+.d2 { transition-delay: 0.24s; }
+.d3 { transition-delay: 0.36s; }
+.d4 { transition-delay: 0.48s; }
+
+/* ═══ KEYFRAMES ═══ */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes bounce {
+  0%,100% { transform: translateX(-50%) translateY(0); }
+  50%      { transform: translateX(-50%) translateY(7px); }
+}
+
+/* ═══ SCROLLBAR ═══ */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--navy); }
+::-webkit-scrollbar-thumb { background: var(--gold); border-radius: 3px; }
+
+/* ── Team extras ── */
+.team-badge-note {
+  font-size: 0.75rem;
+  color: var(--white);
+  background: var(--blue);
+  display: inline-block;
+  padding: 0.2rem 0.7rem;
+  border-radius: 50px;
+  margin-bottom: 0.6rem;
+}
+
+.team-card-special {
+  grid-column: span 1;
+}
+
+.team-section-label {
+  font-size: 0.8rem;
+  font-weight: 800;
+  color: var(--navy);
+  margin: 0.8rem 0 0.4rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.teacher-search-box {
+  background: var(--off-white);
+  border: 1px solid var(--light-gray);
+  border-right: 4px solid var(--gold);
+  border-radius: 8px;
+  padding: 0.8rem 1rem;
+  margin: 0.6rem 0;
+}
+.tsb-title {
+  font-size: 0.82rem;
+  font-weight: 800;
+  color: var(--navy);
+  margin-bottom: 0.3rem;
+}
+.tsb-body {
+  font-size: 0.8rem;
+  color: var(--gray);
+  line-height: 1.7;
+}
+
+
+
+/* ── Problem grid override to 3 cols ── */
+#problem .grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.2rem;
+}
+
+/* ── Investment section light bg ── */
+#investment.section-light .sec-title { color: var(--navy); }
+#investment .offer-card { background: var(--navy); border-color: var(--blue); }
+#investment .invest-amount-box { box-shadow: 0 8px 40px rgba(212,160,23,0.2); }
+
+
+/* ═══ MARKETING ═══ */
+.mkt-phase {
+  margin-bottom: 2.5rem;
+}
+.mkt-phase-header {
+  display: flex; align-items: center; gap: 1rem;
+  margin-bottom: 1.2rem;
+  padding: 0.9rem 1.5rem;
+  background: var(--navy);
+  border-radius: var(--radius);
+  border-right: 4px solid var(--gold);
+}
+.mkt-phase-num {
+  background: var(--gold); color: var(--navy);
+  font-weight: 900; font-size: 0.82rem;
+  padding: 0.3rem 0.9rem; border-radius: 50px;
+  white-space: nowrap;
+}
+.mkt-phase-title { font-weight: 700; color: var(--white); flex:1; }
+.mkt-phase-time  { font-size: 0.82rem; color: var(--gold-light); white-space: nowrap; }
+
+.mkt-cards {
+  display: grid; grid-template-columns: repeat(3,1fr); gap: 1.2rem;
+}
+.mkt-card {
+  background: var(--white); border-radius: var(--radius);
+  padding: 1.5rem; border: 1px solid var(--light-gray);
+  box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+.mkt-card:hover { transform: translateY(-4px); box-shadow: 0 6px 20px rgba(0,0,0,0.1); }
+.mkt-icon { font-size: 1.8rem; margin-bottom: 0.7rem; }
+.mkt-card-title { font-size: 0.95rem; font-weight: 700; color: var(--navy); margin-bottom: 0.4rem; }
+.mkt-card-body  { font-size: 0.85rem; color: var(--gray); line-height: 1.7; }
+
+/* ── Contact box ── */
+.contact-box {
+  margin-top: 2.5rem;
+  background: var(--navy);
+  border-radius: var(--radius);
+  padding: 2rem 2.5rem;
+  border: 1px solid rgba(212,160,23,0.3);
+}
+.contact-box-title {
+  font-size: 1.15rem; font-weight: 800;
+  color: var(--gold); margin-bottom: 1.5rem;
+}
+.contact-box-body { display: flex; gap: 3rem; flex-wrap: wrap; }
+.contact-row { display: flex; align-items: center; gap: 1rem; }
+.contact-icon { font-size: 2rem; }
+.contact-label { font-size: 0.78rem; color: var(--gray); margin-bottom: 0.2rem; }
+.contact-val {
+  font-size: 1.15rem; font-weight: 800;
+  color: var(--gold-light); text-decoration: none;
+  direction: ltr; display: block;
+}
+.contact-val:hover { color: var(--gold); text-decoration: underline; }
+
+/* ═══ INVESTOR ROLE ═══ */
+.investor-intro {
+  font-size: 1rem; color: rgba(255,255,255,0.75);
+  line-height: 1.9; margin-bottom: 2rem;
+  padding: 1.2rem 1.5rem;
+  background: rgba(255,255,255,0.04);
+  border-radius: var(--radius);
+  border-right: 4px solid var(--gold);
+}
+.investor-list {
+  list-style: none; padding: 0;
+}
+.investor-list li {
+  font-size: 0.9rem; color: rgba(255,255,255,0.78);
+  padding: 0.5rem 0;
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+  line-height: 1.7;
+}
+.investor-list li::before { content: "✓ "; color: var(--gold); font-weight: 800; }
+.investor-list li:last-child { border-bottom: none; }
+
+/* offer box */
+.offer-box {
+  background: var(--navy-mid);
+  border: 1px solid var(--blue);
+  border-radius: var(--radius);
+  padding: 2rem;
+  margin-bottom: 1.5rem;
+}
+.offer-box-title {
+  font-size: 1rem; font-weight: 800;
+  color: var(--gold); margin-bottom: 1.2rem;
+}
+.offer-grid {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;
+}
+.offer-card {
+  display: flex; align-items: center; gap: 0.8rem;
+  padding: 0.9rem 1.2rem;
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 8px; font-size: 0.9rem;
+  transition: border-color 0.2s;
+}
+.offer-card:hover { border-color: var(--gold); }
+.offer-icon { font-size: 1.5rem; flex-shrink: 0; }
+
+/* CTA box */
+.cta-box {
+  background: var(--gold);
+  border-radius: var(--radius);
+  padding: 2.5rem;
+  text-align: center;
+}
+.cta-title { font-size: 1.4rem; font-weight: 900; color: var(--navy); margin-bottom: 0.5rem; }
+.cta-body  { font-size: 0.95rem; color: var(--navy-mid); margin-bottom: 1.8rem; }
+.cta-btns  { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+.cta-btn {
+  padding: 0.8rem 2rem; border-radius: 8px;
+  font-family: "Cairo", sans-serif;
+  font-weight: 800; font-size: 0.95rem;
+  text-decoration: none; transition: all 0.2s;
+}
+.cta-btn-gold {
+  background: var(--navy); color: var(--gold);
+  border: 2px solid var(--navy);
+}
+.cta-btn-gold:hover { background: #060e17; }
+.cta-btn-outline {
+  background: transparent; color: var(--navy);
+  border: 2px solid var(--navy);
+}
+.cta-btn-outline:hover { background: rgba(0,0,0,0.1); }
+
+
+/* ═══ INVESTMENT HERO ═══ */
+.invest-hero {
+  text-align: center;
+  padding: 3rem;
+  background: var(--gold);
+  border-radius: var(--radius);
+  box-shadow: 0 8px 40px rgba(212,160,23,0.25);
+  margin-bottom: 1rem;
+}
+.invest-hero-num   { font-size: 4.5rem; font-weight: 900; color: var(--navy); line-height: 1; }
+.invest-hero-label { font-size: 1rem; color: var(--navy-mid); margin-top: 0.5rem; font-weight: 600; }
+
+/* ═══ BUDGET GRID ═══ */
+.budget-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: 0 4px 24px rgba(0,0,0,0.08);
+}
+.budget-item {
+  display: flex;
+  align-items: center;
+  gap: 1.2rem;
+  padding: 1rem 1.5rem;
+  background: var(--white);
+  border-bottom: 1px solid var(--light-gray);
+  transition: background 0.15s;
+}
+.budget-item:hover { background: #f0f4f8; }
+.budget-item:nth-child(even) { background: var(--off-white); }
+.budget-item:nth-child(even):hover { background: #e8edf3; }
+
+.budget-item-icon {
+  font-size: 1.6rem;
+  width: 40px;
+  text-align: center;
+  flex-shrink: 0;
+}
+.budget-item-info { flex: 1; }
+.budget-item-name   { font-weight: 700; color: var(--navy); font-size: 0.95rem; }
+.budget-item-detail { font-size: 0.8rem; color: var(--gray); margin-top: 0.15rem; }
+.budget-item-val {
+  font-weight: 800;
+  color: var(--blue);
+  font-size: 1rem;
+  white-space: nowrap;
+  direction: ltr;
+}
+
+.budget-item-total {
+  background: var(--navy) !important;
+  border-bottom: none;
+}
+.budget-item-total .budget-item-name   { color: var(--gold); }
+.budget-item-total .budget-item-detail { color: rgba(255,255,255,0.6); }
+.budget-item-total .budget-item-val    { color: var(--gold-light); font-size: 1.2rem; }
+
+.budget-note-box {
+  margin-top: 1.5rem;
+  background: var(--navy);
+  border-radius: var(--radius);
+  padding: 1.5rem 2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+}
+.bnb-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.8rem;
+  font-size: 0.88rem;
+  color: rgba(255,255,255,0.7);
+  line-height: 1.7;
+}
+.bnb-row strong { color: var(--gold-light); }
+
+</style>
+</head>
+<body>
+
+<!-- ═══ SIDEBAR ═══ -->
+<aside class="sidebar">
+  <div class="sidebar-logo">نبراس</div>
+  <nav class="sidebar-nav">
+    <a href="#hero"       class="nav-item active" data-section="hero">       <span class="nav-dot"></span><span class="nav-label">الرئيسية</span></a>
+    <a href="#vision"     class="nav-item" data-section="vision">            <span class="nav-dot"></span><span class="nav-label">الرؤية</span></a>
+    <a href="#problem"    class="nav-item" data-section="problem">           <span class="nav-dot"></span><span class="nav-label">المشكلة</span></a>
+    <a href="#solution"   class="nav-item" data-section="solution">          <span class="nav-dot"></span><span class="nav-label">الحل</span></a>
+    <a href="#market"     class="nav-item" data-section="market">            <span class="nav-dot"></span><span class="nav-label">السوق</span></a>
+    <a href="#revenue"    class="nav-item" data-section="revenue">           <span class="nav-dot"></span><span class="nav-label">الإيرادات</span></a>
+    <a href="#budget"     class="nav-item" data-section="budget">            <span class="nav-dot"></span><span class="nav-label">الميزانية</span></a>
+    <a href="#growth"     class="nav-item" data-section="growth">            <span class="nav-dot"></span><span class="nav-label">خطة النمو</span></a>
+    <a href="#team"       class="nav-item" data-section="team">              <span class="nav-dot"></span><span class="nav-label">الفريق</span></a>
+    <a href="#investment" class="nav-item" data-section="investment">        <span class="nav-dot"></span><span class="nav-label">الاستثمار</span></a>
+  </nav>
+  <div class="sidebar-footer">حسين &nbsp;·&nbsp; 2025</div>
+</aside>
+
+<!-- ═══ MAIN ═══ -->
+<main class="main-content">
+
+  <!-- HERO -->
+  <section id="hero" class="section section-dark hero-section">
+    <div class="gold-strip"></div>
+    <div class="hero-glow"></div>
+    <div class="hero-inner">
+      <p class="hero-eyebrow">عرض الاستثمار الرسمي</p>
+      <h1 class="hero-title">نبراس</h1>
+      <p class="hero-subtitle">منصة تعليمية للمنهج السوداني</p>
+      <div class="hero-divider"></div>
+      <p class="hero-tagline">تعليم أونلاين &nbsp;·&nbsp; معلمون متميزون &nbsp;·&nbsp; نتائج مضمونة</p>
+      <div class="hero-pills">
+        <span class="pill">مقدَّم من: حسين</span>
+        <span class="pill">الصف السادس الابتدائي</span>
+        <span class="pill">السودان 🇸🇩</span>
+      </div>
+    </div>
+    <div class="scroll-hint">↓ &nbsp; اسحب للأسفل</div>
+  </section>
+
+  <!-- VISION -->
+  <section id="vision" class="section section-light">
+    <div class="section-inner">
+      <div class="section-header">
+        <div class="sec-num gold-bg">١</div>
+        <h2 class="sec-title">الرؤية</h2>
+      </div>
+      <div class="grid-2">
+        <div class="card reveal">
+          <div class="card-icon">🌍</div>
+          <div class="card-title">السودان يحتاج منصته</div>
+          <div class="card-body">لا توجد منصة سودانية قوية تغطي المنهج الدراسي الكامل — نبراس يملأ هذا الفراغ ويقدم تعليماً عالي الجودة لكل طالب سوداني في أي مكان.</div>
+        </div>
+        <div class="card reveal d1">
+          <div class="card-icon">💡</div>
+          <div class="card-title">Numbr One حدث قبلنا</div>
+          <div class="card-body">منصات مثل Numbr One وNafham في الدول العربية أثبتت أن التعليم الأونلاين المحلي المتخصص فكرة رابحة — ونبراس يطبّقها للسودان.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROBLEM -->
+  <section id="problem" class="section section-alt">
+    <div class="section-inner">
+      <div class="section-header">
+        <div class="sec-num red-bg">٢</div>
+        <h2 class="sec-title" style="color:var(--red)">المشكلة</h2>
+      </div>
+      <div class="grid-3">
+        <div class="card accent-red reveal">
+          <div class="card-row"><span class="card-icon-sm">❌</span><div class="card-title">ضعف الشرح المدرسي</div></div>
+          <div class="card-body">ضعف بعض المعلمين في تقديم شرح كافٍ للمواد الصعبة كالتاريخ والتكنولوجيا والجغرافيا.</div>
+        </div>
+        <div class="card accent-red reveal d1">
+          <div class="card-row"><span class="card-icon-sm">📍</span><div class="card-title">صعوبة الوصول للمعلم الجيد</div></div>
+          <div class="card-body">صعوبة وصول الطلاب لمعلم ممتاز في كل مادة، خصوصاً في المناطق البعيدة عن المراكز.</div>
+        </div>
+        <div class="card accent-red reveal d2">
+          <div class="card-row"><span class="card-icon-sm">💸</span><div class="card-title">تكلفة الدروس الخصوصية</div></div>
+          <div class="card-body">الدروس الخصوصية مكلفة وغير متاحة للجميع — تضغط على الأسر ماليًا بشكل كبير.</div>
+        </div>
+        <div class="card accent-red reveal d3">
+          <div class="card-row"><span class="card-icon-sm">🕳️</span><div class="card-title">غياب المنصة المحلية</div></div>
+          <div class="card-body">لا توجد منصة سودانية متخصصة تغطي المنهج الكامل بشكل منظم واحترافي.</div>
+        </div>
+        <div class="card accent-red reveal d1">
+          <div class="card-row"><span class="card-icon-sm">🏥</span><div class="card-title">الغياب بعذر مشروع</div></div>
+          <div class="card-body">الطالب اللي بغيب بسبب مرض أو ظرف طارئ بيضيع الدرس كلياً — ما في طريقة يلحق الدروس الفايتة.</div>
+        </div>
+        <div class="card accent-red reveal d2">
+          <div class="card-row"><span class="card-icon-sm">📵</span><div class="card-title">الغياب بدون عذر</div></div>
+          <div class="card-body">حتى الطالب المهمل ما بيلقى وسيلة تشجعه يرجع — ما في متابعة تلقائية تنبّه ولي الأمر قبل فوات الأوان.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SOLUTION -->
+  <section id="solution" class="section section-dark">
+    <div class="section-inner">
+      <div class="section-header">
+        <div class="sec-num gold-bg">٣</div>
+        <h2 class="sec-title">الحل</h2>
+      </div>
+      <div class="grid-2">
+        <div class="card-dark reveal">
+          <div class="num-badge">١</div>
+          <div class="card-title-gold">حصص فيديو مسجّلة</div>
+          <div class="card-body-light">أفضل المعلمين، شرح مبسّط، متاحة 24 ساعة من أي مكان — حتى لو الطالب غاب يرجع يشوف الدرس.</div>
+        </div>
+        <div class="card-dark reveal d1">
+          <div class="num-badge">٢</div>
+          <div class="card-title-gold">اختبارات وتقييم مستمر</div>
+          <div class="card-body-light">اختبار بعد كل وحدة + متابعة أداء الطالب شهرياً لضمان الفهم الحقيقي.</div>
+        </div>
+        <div class="card-dark reveal d2">
+          <div class="num-badge">٣</div>
+          <div class="card-title-gold">تنبيه الغياب التلقائي</div>
+          <div class="card-body-light">لو الطالب ما فتح التطبيق 3 أيام — رسالة واتساب تلقائية لولي الأمر فوراً.</div>
+        </div>
+        <div class="card-dark reveal d3">
+          <div class="num-badge">٤</div>
+          <div class="card-title-gold">باقة تجريبية مجانية</div>
+          <div class="card-body-light">أكواد خاصة لفتح أول وحدة مجاناً — تجربة حقيقية قبل أي قرار اشتراك.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MARKET -->
+  <section id="market" class="section section-light">
+    <div class="section-inner">
+      <div class="section-header">
+        <div class="sec-num gold-bg">٤</div>
+        <h2 class="sec-title">السوق المستهدف</h2>
+      </div>
+      <div class="grid-3 reveal">
+        <div class="stat-card border-navy">
+          <div class="stat-num">+400K</div>
+          <div class="stat-label">طالب في كل مرحلة دراسية</div>
+        </div>
+        <div class="stat-card border-blue">
+          <div class="stat-num blue">6M+</div>
+          <div class="stat-label">طلاب المرحلة الابتدائية في السودان</div>
+        </div>
+        <div class="stat-card border-red">
+          <div class="stat-num red">0</div>
+          <div class="stat-label">منصة سودانية منافسة قوية حالياً</div>
+        </div>
+      </div>
+      <div class="insight-box reveal d1">
+        🔥 &nbsp; اهتمام الشعب السوداني بالتعليم مرتفع جداً — والسوق ينتظر من يقدم الحل الصح
+      </div>
+    </div>
+  </section>
+
+  <!-- REVENUE -->
+  <section id="revenue" class="section section-alt">
+    <div class="section-inner">
+      <div class="section-header">
+        <div class="sec-num gold-bg">٥</div>
+        <h2 class="sec-title">نموذج الإيرادات</h2>
+      </div>
+      <div class="grid-3" style="margin-bottom:2.5rem">
+        <div class="pkg-card pkg-blue reveal">
+          <div class="pkg-name">باقة مادة واحدة</div>
+          <div class="pkg-price">80 ريال</div>
+          <div class="pkg-desc">حصص الوحدة + تلخيص + اختبار</div>
+        </div>
+        <div class="pkg-card pkg-navy reveal d1">
+          <div class="pkg-badge">الأشمل</div>
+          <div class="pkg-name">باقة المنهج الكامل</div>
+          <div class="pkg-price">450 ريال</div>
+          <div class="pkg-desc">جميع المواد + متابعة شهرية</div>
+        </div>
+        <div class="pkg-card pkg-green reveal d2">
+          <div class="pkg-name">باقة تجريبية</div>
+          <div class="pkg-price">مجانية</div>
+          <div class="pkg-desc">أول وحدة بكود خاص مجاناً</div>
+        </div>
+      </div>
+      <div class="scenarios-wrap reveal d1">
+        <div class="scenarios-title">السيناريوهات المالية — فترة الإطلاق (الصف السادس · سعر 80 ريال/طالب)</div>
+        <div class="scenario sc-red">
+          <div class="sc-right">
+            <span class="sc-icon">⚠</span>
+            <div>
+              <div class="sc-label">حالة فشل — أقل سيناريو</div>
+              <div class="sc-sub">لو ما تجاوزنا 1,000 طالب</div>
+            </div>
+          </div>
+          <div class="sc-val">1,000 طالب × 80 ريال = <strong>80,000 ريال</strong></div>
+        </div>
+        <div class="scenario sc-blue">
+          <div class="sc-right">
+            <span class="sc-icon">📊</span>
+            <div>
+              <div class="sc-label">حالة متوسطة — بدون حملة تسويق قوية</div>
+              <div class="sc-sub">نتيجة طبيعية مع تسويق بسيط</div>
+            </div>
+          </div>
+          <div class="sc-val">4,000 طالب × 80 ريال = <strong>320,000 ريال</strong></div>
+        </div>
+        <div class="scenario sc-green">
+          <div class="sc-right">
+            <span class="sc-icon">🚀</span>
+            <div>
+              <div class="sc-label">مع الخطة الكاملة — الهدف الرئيسي</div>
+              <div class="sc-sub">تنفيذ خطة التسويق الكاملة</div>
+            </div>
+          </div>
+          <div class="sc-val">10,000 طالب × 80 ريال = <strong>800,000 ريال</strong></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BUDGET -->
+  <section id="budget" class="section section-dark">
+    <div class="section-inner">
+      <div class="section-header">
+        <div class="sec-num gold-bg">٦</div>
+        <h2 class="sec-title">الميزانية المطلوبة</h2>
+      </div>
+      <div class="budget-wrap reveal">
+        <table class="budget-table">
+          <thead><tr><th>البند</th><th>التكلفة</th></tr></thead>
+          <tbody>
+            <tr><td>استوديو التصوير + المعدات</td><td>14,219 ريال</td></tr>
+            <tr><td>تطوير التطبيق والموقع</td><td>13,000 ريال</td></tr>
+            <tr><td>سيرفر واستضافة</td><td>1,800 ريال</td></tr>
+            <tr><td>تسويق</td><td>4,000 ريال</td></tr>
+            <tr><td>خدمة العملاء (3 أشهر)</td><td>2,000 ريال</td></tr>
+            <tr><td>أتعاب المعلمين — مقدم</td><td>11,500 ريال</td></tr>
+            <tr><td>تأجير استوديو</td><td>6,000 ريال</td></tr>
+            <tr><td>احتياطي طوارئ</td><td>5,000 ريال</td></tr>
+          </tbody>
+          <tfoot><tr class="total-row"><td>الإجمالي المطلوب</td><td>60,000 ريال</td></tr></tfoot>
+        </table>
+        <div class="budget-note">
+          <div class="note-item">📝 نص أتعاب المعلمين يُدفع عند التوقيع — الباقي بعد أول دخل</div>
+          <div class="note-item">🏠 لو لقينا استوديو مجاني نوفر 6,000 ريال</div>
+          <div class="note-item">📄 عقد كتابي رسمي مع كل طرف (معلمين / مستثمر / مطور)</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- GROWTH -->
+  <section id="growth" class="section section-light">
+    <div class="section-inner">
+      <div class="section-header">
+        <div class="sec-num gold-bg">٧</div>
+        <h2 class="sec-title">خطة النمو</h2>
+      </div>
+      <div class="timeline">
+        <div class="tl-item reveal">
+          <div class="tl-phase">الشهر ١–٣</div>
+          <div class="tl-connector"><div class="tl-dot"></div></div>
+          <div class="tl-content">
+            <div class="tl-title">الإنتاج والإطلاق</div>
+            <div class="tl-detail">تصوير نص المنهج &nbsp;·&nbsp; اختبار التطبيق مع مجموعة صغيرة &nbsp;·&nbsp; إطلاق الباقة التجريبية</div>
+          </div>
+        </div>
+        <div class="tl-item reveal d1">
+          <div class="tl-phase">الشهر ٣–٦</div>
+          <div class="tl-connector"><div class="tl-dot"></div></div>
+          <div class="tl-content">
+            <div class="tl-title">التسويق والنمو</div>
+            <div class="tl-detail">حملة أمهات الصف السادس &nbsp;·&nbsp; أكواد مجانية للوحدة الأولى &nbsp;·&nbsp; تعيين فريق خدمة عملاء</div>
+          </div>
+        </div>
+        <div class="tl-item reveal d2">
+          <div class="tl-phase">الشهر ٦–١٢</div>
+          <div class="tl-connector"><div class="tl-dot"></div></div>
+          <div class="tl-content">
+            <div class="tl-title">التوسع</div>
+            <div class="tl-detail">إضافة صفوف جديدة &nbsp;·&nbsp; مواد إضافية &nbsp;·&nbsp; شهادات نجاح حقيقية = تسويق مجاني</div>
+          </div>
+        </div>
+        <div class="tl-item reveal d3">
+          <div class="tl-phase">السنة ٢+</div>
+          <div class="tl-connector"><div class="tl-dot"></div></div>
+          <div class="tl-content">
+            <div class="tl-title">المنصة الوطنية</div>
+            <div class="tl-detail">تغطية كامل المراحل في السودان &nbsp;·&nbsp; خدمة السودانيين في الخارج</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TEAM -->
+  <section id="team" class="section section-alt">
+    <div class="section-inner">
+      <div class="section-header">
+        <div class="sec-num gold-bg">٨</div>
+        <h2 class="sec-title">الفريق</h2>
+      </div>
+      <div class="grid-3" style="margin-bottom:1.5rem">
+
+        <!-- حسين -->
+        <div class="team-card reveal">
+          <div class="team-top-bar"></div>
+          <div class="team-body">
+            <div class="team-icon">👨‍💼</div>
+            <div class="team-name">حسين</div>
+            <div class="team-role">المؤسس والمدير التنفيذي</div>
+            <div class="team-divider"></div>
+            <ul class="team-skills">
+              <li>خبرة في تطوير المنتجات</li>
+              <li>خبرة في الذكاء الاصطناعي</li>
+              <li>إدارة المشاريع والفرق</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- محمد مجدي -->
+        <div class="team-card reveal d1">
+          <div class="team-top-bar"></div>
+          <div class="team-body">
+            <div class="team-icon">🎬</div>
+            <div class="team-name">محمد مجدي</div>
+            <div class="team-role">مصور ومخرج إبداعي</div>
+            <div class="team-badge-note" style="background:var(--gold);color:var(--navy)">خريج سوشيال ميديا</div>
+            <div class="team-divider"></div>
+            <ul class="team-skills">
+              <li>تصميم جرافيك</li>
+              <li>إخراج فيديو</li>
+              <li>إدارة وتحليل السوشيال ميديا</li>
+              <li>خريج تخصص سوشيال ميديا</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- حسن -->
+        <div class="team-card reveal d2">
+          <div class="team-top-bar"></div>
+          <div class="team-body">
+            <div class="team-icon">🎥</div>
+            <div class="team-name">حسن</div>
+            <div class="team-role">منتج إبداعي</div>
+            <div class="team-badge-note">شقيق المؤسس</div>
+            <div class="team-divider"></div>
+            <ul class="team-skills">
+              <li>إنتاج وتحرير فيديو</li>
+              <li>ضبط الجودة البصرية</li>
+              <li>دعم فريق الإنتاج</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- الأستاذ الضامن -->
+        <div class="team-card team-card-special reveal d1">
+          <div class="team-top-bar" style="background: linear-gradient(90deg, var(--gold), var(--blue))"></div>
+          <div class="team-body">
+            <div class="team-icon">🎓</div>
+            <div class="team-name">الأستاذ الضامن</div>
+            <div class="team-role" style="color:var(--blue)">مشرف دراسي · شريك مالك</div>
+            <div class="team-divider"></div>
+
+            <!-- دور المشرف الدراسي -->
+            <div class="team-section-label">📚 دور المشرف الدراسي</div>
+            <ul class="team-skills">
+              <li>اختيار وتقييم أفضل المعلمين للمنصة</li>
+              <li>مراجعة جودة المحتوى التعليمي</li>
+              <li>متابعة مستمرة لأداء الطلاب</li>
+              <li>ضمان توافق المحتوى مع المنهج الرسمي</li>
+            </ul>
+
+            <!-- البحث عن المعلمين -->
+            <div class="teacher-search-box">
+              <div class="tsb-title">🔍 البحث عن المعلمين</div>
+              <div class="tsb-body">يتولى البحث عن أفضل المعلمين في كل مادة، يُقيّمهم ويختبر أسلوبهم قبل الضم للمنصة — لضمان أن كل أستاذ في نبراس هو الأفضل في مادته.</div>
+            </div>
+
+            <!-- الدور كمستثمر -->
+            <div class="team-section-label" style="margin-top:1rem">💼 الدور كمستثمر وشريك</div>
+            <ul class="team-skills">
+              <li>صاحب ملكية في الشركة</li>
+              <li>يساهم بشبكة علاقاته مع المعلمين</li>
+              <li>يشارك في القرارات الأكاديمية الكبرى</li>
+              <li>له نسبة من الأرباح تُحدد بالعقد</li>
+            </ul>
+
+            <div class="team-contract-note">
+              📄 تُحدد نسبته ومهامه في اتفاق رسمي — راجع قسم الاستثمار
+            </div>
+          </div>
+        </div>
+
+        <!-- مبرمج -->
+        <div class="team-card reveal d2">
+          <div class="team-top-bar" style="background:var(--light-gray)"></div>
+          <div class="team-body">
+            <div class="team-icon">💻</div>
+            <div class="team-name">مبرمج</div>
+            <div class="team-role" style="color:var(--gray)">قيد التعاقد</div>
+            <div class="team-divider"></div>
+            <ul class="team-skills">
+              <li>تطوير تطبيقات موبايل</li>
+              <li>تطوير مواقع ويب</li>
+              <li>متفضّل يكون سوداني في السعودية</li>
+            </ul>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- MARKETING -->
+  <section id="investment" class="section section-light">
+    <div class="section-inner">
+      <div class="section-header">
+        <div class="sec-num gold-bg">٩</div>
+        <h2 class="sec-title">خطة التسويق</h2>
+      </div>
+
+      <!-- Phase 1 -->
+      <div class="mkt-phase reveal">
+        <div class="mkt-phase-header">
+          <div class="mkt-phase-num">المرحلة ١</div>
+          <div class="mkt-phase-title">قبل الإطلاق — بناء الثقة</div>
+          <div class="mkt-phase-time">الشهر ١–٢</div>
+        </div>
+        <div class="mkt-cards">
+          <div class="mkt-card">
+            <div class="mkt-icon">📱</div>
+            <div class="mkt-card-title">حملة الأمهات</div>
+            <div class="mkt-card-body">خدمة العملاء تتواصل مع أمهات الصف السادس مباشرة عبر واتساب وتقدم أكواد مجانية لفتح أول وحدة — تجربة قبل الشراء.</div>
+          </div>
+          <div class="mkt-card">
+            <div class="mkt-icon">🎬</div>
+            <div class="mkt-card-title">وراء الكواليس</div>
+            <div class="mkt-card-body">تصوير رحلة بناء نبراس من البداية — الاستوديو، لقاء المعلمين، التطوير. يبني ارتباطاً عاطفياً قبل الإطلاق.</div>
+          </div>
+          <div class="mkt-card">
+            <div class="mkt-icon">📣</div>
+            <div class="mkt-card-title">السوشيال ميديا</div>
+            <div class="mkt-card-body">محتوى يومي على تيك توك وإنستغرام يعرض نماذج من الحصص — يخلي الأم تحس إن المعلم قادر يوصل المعلومة لولدها.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Phase 2 -->
+      <div class="mkt-phase reveal d1">
+        <div class="mkt-phase-header">
+          <div class="mkt-phase-num">المرحلة ٢</div>
+          <div class="mkt-phase-title">عند الإطلاق — الانتشار</div>
+          <div class="mkt-phase-time">الشهر ٣</div>
+        </div>
+        <div class="mkt-cards">
+          <div class="mkt-card">
+            <div class="mkt-icon">🆓</div>
+            <div class="mkt-card-title">أكواد مجانية</div>
+            <div class="mkt-card-body">كل عميل جديد يحصل على كود خاص يفتح له أول وحدة من جميع المواد مجاناً — يجرّب قبل ما يدفع.</div>
+          </div>
+          <div class="mkt-card">
+            <div class="mkt-icon">🤝</div>
+            <div class="mkt-card-title">تعاون مع معلمين معروفين</div>
+            <div class="mkt-card-body">المعلمون المشاركون يروّجون للمنصة في قروباتهم وصفحاتهم — ثقتهم عند الأهل أقوى من أي إعلان.</div>
+          </div>
+          <div class="mkt-card">
+            <div class="mkt-icon">📢</div>
+            <div class="mkt-card-title">إعلانات مدفوعة</div>
+            <div class="mkt-card-body">حملات ممولة مستهدفة لأمهات الصف السادس في السودان والسودانيين في السعودية ودول الخليج.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Phase 3 -->
+      <div class="mkt-phase reveal d2">
+        <div class="mkt-phase-header">
+          <div class="mkt-phase-num">المرحلة ٣</div>
+          <div class="mkt-phase-title">بعد الإطلاق — الاحتفاظ والنمو</div>
+          <div class="mkt-phase-time">الشهر ٤+</div>
+        </div>
+        <div class="mkt-cards">
+          <div class="mkt-card">
+            <div class="mkt-icon">🏆</div>
+            <div class="mkt-card-title">قصص النجاح</div>
+            <div class="mkt-card-body">كل طالب يحقق نتيجة ممتازة في امتحان الوزارة — فيديو قصير مع أمه عن تجربتهم. إعلان مجاني أقوى من أي حملة.</div>
+          </div>
+          <div class="mkt-card">
+            <div class="mkt-icon">🎖️</div>
+            <div class="mkt-card-title">جوائز نهاية السنة</div>
+            <div class="mkt-card-body">إعلان عن الجوائز من بداية السنة: أوائل الطلاب يحصلون على جوائز حقيقية — يحفز التسجيل المبكر والمنافسة.</div>
+          </div>
+          <div class="mkt-card">
+            <div class="mkt-icon">📊</div>
+            <div class="mkt-card-title">تقرير الأداء الشهري</div>
+            <div class="mkt-card-body">رسالة واتساب لكل أم آخر كل شهر بتقرير أداء ولدها — تحسيسها بالمتابعة يخليها تجدد الاشتراك بدون تفكير.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Contact -->
+      <div class="contact-box reveal d3">
+        <div class="contact-box-title">📞 تواصل معنا</div>
+        <div class="contact-box-body">
+          <div class="contact-row">
+            <span class="contact-icon">💬</span>
+            <div>
+              <div class="contact-label">واتساب</div>
+              <a href="https://wa.me/966572941009" class="contact-val" target="_blank">0572941009</a>
+            </div>
+          </div>
+          <div class="contact-row">
+            <span class="contact-icon">📲</span>
+            <div>
+              <div class="contact-label">اتصال مباشر</div>
+              <a href="tel:+966572941009" class="contact-val">0572941009</a>
+            </div>
+          </div>
+          <div class="contact-row">
+            <span class="contact-icon">👤</span>
+            <div>
+              <div class="contact-label">للتواصل</div>
+              <div class="contact-val">حسين — المؤسس والمدير التنفيذي</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- INVESTOR ROLE -->
+  <section id="investor-role" class="section section-dark">
+    <div class="section-inner">
+      <div class="section-header">
+        <div class="sec-num gold-bg">١٠</div>
+        <h2 class="sec-title">دور الأستاذ الضامن معنا</h2>
+      </div>
+      <div class="investor-intro reveal">
+        الأستاذ الضامن ليس مجرد ممول — هو شريك أكاديمي وركيزة أساسية في نجاح نبراس. دوره مزدوج: مشرف دراسي ومستمر من جهة، وشريك مالك من جهة أخرى.
+      </div>
+      <div class="grid-2" style="margin-bottom:2rem">
+        <div class="card-dark reveal">
+          <div class="card-title-gold" style="font-size:1.15rem;margin-bottom:1.2rem">📚 الدور الأكاديمي</div>
+          <ul class="investor-list">
+            <li>البحث المستمر عن أفضل المعلمين في كل مادة واختبار أسلوبهم قبل الضم</li>
+            <li>مراجعة جودة الحصص المسجّلة والتأكد من توافقها مع المنهج الرسمي</li>
+            <li>متابعة مستمرة لأداء الطلاب ورفع توصيات تحسين للإدارة</li>
+            <li>ضمان أن كل أستاذ في نبراس هو الأفضل في مادته</li>
+          </ul>
+        </div>
+        <div class="card-dark reveal d1">
+          <div class="card-title-gold" style="font-size:1.15rem;margin-bottom:1.2rem">💼 الدور كشريك مالك</div>
+          <ul class="investor-list">
+            <li>صاحب ملكية حقيقية في الشركة بنسبة تُحدد بالتفاوض</li>
+            <li>يساهم بالتمويل اللازم لإطلاق المشروع</li>
+            <li>يشارك في القرارات الاستراتيجية الكبرى</li>
+            <li>يحصل على عائد مباشر من الأرباح الصافية كل 3 أشهر</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- What we offer -->
+      <div class="offer-box reveal d2">
+        <div class="offer-box-title">ما يحصل عليه الأستاذ الضامن</div>
+        <div class="offer-grid">
+          <div class="offer-card"><span class="offer-icon">📊</span><span>نسبة ملكية 25–30% (قابلة للتفاوض)</span></div>
+          <div class="offer-card"><span class="offer-icon">💰</span><span>عائد مباشر من أول دخل للمنصة</span></div>
+          <div class="offer-card"><span class="offer-icon">🤝</span><span>شراكة في القرارات الاستراتيجية</span></div>
+          <div class="offer-card"><span class="offer-icon">🎓</span><span>سلطة أكاديمية حقيقية داخل المنصة</span></div>
+        </div>
+      </div>
+
+      <!-- CTA -->
+      <div class="cta-box reveal d3">
+        <div class="cta-title">مهتم بالانضمام لنبراس؟</div>
+        <div class="cta-body">تواصل معنا الآن لمناقشة التفاصيل والبدء في خطوات الشراكة الرسمية</div>
+        <div class="cta-btns">
+          <a href="https://wa.me/966572941009" class="cta-btn cta-btn-gold" target="_blank">💬 واتساب &nbsp; 0572941009</a>
+          <a href="tel:+966572941009" class="cta-btn cta-btn-outline">📲 اتصال مباشر</a>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- INVESTMENT AMOUNT -->
+  <section id="invest-amount" class="section section-light">
+    <div class="section-inner">
+      <div class="section-header">
+        <div class="sec-num gold-bg">١١</div>
+        <h2 class="sec-title">الاستثمار المطلوب</h2>
+      </div>
+
+      <div class="invest-hero reveal">
+        <div class="invest-hero-num">60,000 ريال</div>
+        <div class="invest-hero-label">إجمالي المبلغ المطلوب لإطلاق نبراس</div>
+      </div>
+
+      <div class="section-header" style="margin-top:3rem">
+        <div class="sec-num gold-bg">١٢</div>
+        <h2 class="sec-title">وين يروح الاستثمار؟</h2>
+      </div>
+
+      <!-- Budget breakdown -->
+      <div class="budget-grid reveal d1">
+        <div class="budget-item">
+          <div class="budget-item-icon">📷</div>
+          <div class="budget-item-info">
+            <div class="budget-item-name">معدات التصوير والاستوديو</div>
+            <div class="budget-item-detail">Sony ZV-E10 II + Neewer Softbox Kit + تأجير استوديو</div>
+          </div>
+          <div class="budget-item-val">20,219 ريال</div>
+        </div>
+        <div class="budget-item">
+          <div class="budget-item-icon">💻</div>
+          <div class="budget-item-info">
+            <div class="budget-item-name">تطوير التطبيق والموقع</div>
+            <div class="budget-item-detail">تطبيق موبايل iOS + Android + موقع ويب + لوحة تحكم</div>
+          </div>
+          <div class="budget-item-val">13,000 ريال</div>
+        </div>
+        <div class="budget-item">
+          <div class="budget-item-icon">🌐</div>
+          <div class="budget-item-info">
+            <div class="budget-item-name">سيرفر واستضافة</div>
+            <div class="budget-item-detail">استضافة سحابية + قاعدة بيانات + نطاق</div>
+          </div>
+          <div class="budget-item-val">1,800 ريال</div>
+        </div>
+        <div class="budget-item">
+          <div class="budget-item-icon">📣</div>
+          <div class="budget-item-info">
+            <div class="budget-item-name">تسويق</div>
+            <div class="budget-item-detail">إعلانات مدفوعة + حملات سوشيال ميديا</div>
+          </div>
+          <div class="budget-item-val">4,000 ريال</div>
+        </div>
+        <div class="budget-item">
+          <div class="budget-item-icon">🎓</div>
+          <div class="budget-item-info">
+            <div class="budget-item-name">أتعاب المعلمين (مقدم)</div>
+            <div class="budget-item-detail">النص الأول مقدم — الباقي بعد أول دخل</div>
+          </div>
+          <div class="budget-item-val">11,500 ريال</div>
+        </div>
+        <div class="budget-item">
+          <div class="budget-item-icon">🎧</div>
+          <div class="budget-item-info">
+            <div class="budget-item-name">خدمة العملاء (3 أشهر)</div>
+            <div class="budget-item-detail">فريق دعم أون لاين 24/7</div>
+          </div>
+          <div class="budget-item-val">2,000 ريال</div>
+        </div>
+        <div class="budget-item">
+          <div class="budget-item-icon">🛡️</div>
+          <div class="budget-item-info">
+            <div class="budget-item-name">احتياطي طوارئ</div>
+            <div class="budget-item-detail">لأي مصاريف غير متوقعة خلال فترة الإطلاق</div>
+          </div>
+          <div class="budget-item-val">5,000 ريال</div>
+        </div>
+        <div class="budget-item budget-item-total">
+          <div class="budget-item-icon">💰</div>
+          <div class="budget-item-info">
+            <div class="budget-item-name">الإجمالي</div>
+            <div class="budget-item-detail">المبلغ الكامل المطلوب للإطلاق</div>
+          </div>
+          <div class="budget-item-val">57,519 ريال</div>
+        </div>
+      </div>
+
+      <div class="budget-note-box reveal d2">
+        <div class="bnb-row">📷 <span><strong>معدات التصوير بالتفصيل:</strong> كاميرا Sony ZV-E10 II بودي فقط (~1,100$) + Neewer 700W Softbox Kit (~110$) + تأجير استوديو 3 شهور (6,000 ريال)</span></div>
+        <div class="bnb-row">💡 <span>لو لقينا استوديو مجاني نوفر 6,000 ريال من الميزانية</span></div>
+        <div class="bnb-row">📝 <span>نص أتعاب المعلمين يُدفع عند التوقيع — الباقي بعد أول دخل</span></div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- CLOSING -->
+  <section id="closing" class="section section-closing">
+    <div class="closing-glow"></div>
+    <div class="closing-inner">
+      <div class="closing-logo reveal">نبراس</div>
+      <div class="closing-tagline reveal d1">نوقد شعلة التعليم السوداني معاً</div>
+      <div class="closing-divider reveal d2"></div>
+      <div class="closing-quote reveal d3">"كل طالب ناجح هو إعلان مجاني أقوى من أي حملة تسويقية"</div>
+      <div class="closing-ready reveal d4">جاهزون لأي سؤال 🙏</div>
+    </div>
+  </section>
+
+</main>
+<script>
+/* ═══════════════════════════════════════════════
+   NABRAS — app.js
+═══════════════════════════════════════════════ */
+
+// ── 1. SCROLL REVEAL ──────────────────────────
+const revealObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+    }
+  });
+}, { threshold: 0.1 });
+
+document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+
+// ── 2. ACTIVE SIDEBAR LINK ─────────────────────
+const sections   = document.querySelectorAll('section[id]');
+const navItems   = document.querySelectorAll('.nav-item');
+const sidebarEl  = document.querySelector('.sidebar');
+
+const sectionObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      const id = entry.target.id;
+      navItems.forEach(link => {
+        link.classList.toggle('active', link.dataset.section === id);
+      });
+    }
+  });
+}, {
+  rootMargin: '-40% 0px -55% 0px',
+  threshold: 0
+});
+
+sections.forEach(s => sectionObserver.observe(s));
+
+
+// ── 3. SMOOTH SIDEBAR SCROLL ──────────────────
+navItems.forEach(link => {
+  link.addEventListener('click', e => {
+    e.preventDefault();
+    const target = document.querySelector(link.getAttribute('href'));
+    if (target) {
+      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  });
+});
+
+
+// ── 4. CONTRACT TABS ──────────────────────────
+const ctabs     = document.querySelectorAll('.ctab');
+const contracts = document.querySelectorAll('.contract');
+
+ctabs.forEach(tab => {
+  tab.addEventListener('click', () => {
+    const contractId = 'contract-' + tab.dataset.contract;
+
+    // update tabs
+    ctabs.forEach(t => t.classList.remove('active'));
+    tab.classList.add('active');
+
+    // update contracts
+    contracts.forEach(c => c.classList.remove('active'));
+    const target = document.getElementById(contractId);
+    if (target) target.classList.add('active');
+  });
+});
+
+
+// ── 5. PRINT CONTRACT ─────────────────────────
+// Adds a print button dynamically inside each contract
+document.querySelectorAll('.contract').forEach(contract => {
+  const printBtn = document.createElement('button');
+  printBtn.textContent = '🖨 طباعة العقد';
+  printBtn.style.cssText = `
+    display: block;
+    margin: 1.5rem auto 0;
+    padding: 0.65rem 2rem;
+    background: #0D1B2A;
+    color: #D4A017;
+    border: 1px solid #D4A017;
+    border-radius: 8px;
+    font-family: 'Cairo', sans-serif;
+    font-size: 0.88rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.2s, color 0.2s;
+  `;
+  printBtn.addEventListener('mouseover',  () => { printBtn.style.background = '#D4A017'; printBtn.style.color = '#0D1B2A'; });
+  printBtn.addEventListener('mouseout',   () => { printBtn.style.background = '#0D1B2A'; printBtn.style.color = '#D4A017'; });
+  printBtn.addEventListener('click', () => {
+    const title   = contract.querySelector('.contract-title')?.textContent || 'عقد نبراس';
+    const content = contract.querySelector('.contract-body')?.innerHTML || '';
+    const header  = contract.querySelector('.contract-header')?.innerHTML || '';
+
+    const win = window.open('', '_blank', 'width=800,height=900');
+    win.document.write(`
+      <!DOCTYPE html>
+      <html lang="ar" dir="rtl">
+      <head>
+        <meta charset="UTF-8">
+        <title>${title}</title>
+        <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+        <style>
+          * { margin:0; padding:0; box-sizing:border-box; }
+          body {
+            font-family: 'Cairo', sans-serif;
+            color: #1a1a1a;
+            background: #fff;
+            padding: 2.5cm;
+            font-size: 12pt;
+            line-height: 1.9;
+            direction: rtl;
+          }
+          .print-header {
+            text-align: center;
+            border-bottom: 3px solid #D4A017;
+            padding-bottom: 1.5rem;
+            margin-bottom: 2rem;
+          }
+          .print-logo {
+            font-size: 2.5rem;
+            font-weight: 900;
+            color: #D4A017;
+            display: block;
+            margin-bottom: 0.4rem;
+          }
+          .print-title {
+            font-size: 1.3rem;
+            font-weight: 800;
+            color: #0D1B2A;
+          }
+          .print-sub {
+            font-size: 0.9rem;
+            color: #888;
+          }
+          .contract-meta {
+            display: flex;
+            gap: 2rem;
+            flex-wrap: wrap;
+            font-size: 0.82rem;
+            color: #666;
+            padding: 0.7rem 1rem;
+            background: #f5f5f5;
+            border-radius: 6px;
+            margin-bottom: 2rem;
+            border: 1px solid #ddd;
+          }
+          .clause-section { margin-bottom: 1.8rem; }
+          .clause-title {
+            font-weight: 800;
+            font-size: 1rem;
+            color: #0D1B2A;
+            border-bottom: 2px solid #D4A017;
+            padding-bottom: 0.3rem;
+            margin-bottom: 0.8rem;
+            display: inline-block;
+          }
+          .clause-body { font-size: 0.92rem; color: #333; }
+          .clause-body p { margin-bottom: 0.5rem; }
+          .clause-body ul { padding-right: 1.5rem; }
+          .clause-body ul li { margin-bottom: 0.3rem; }
+          .payment-schedule {
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            overflow: hidden;
+            margin-top: 0.8rem;
+          }
+          .ps-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 0.6rem 1rem;
+            font-size: 0.88rem;
+            border-bottom: 1px solid #eee;
+          }
+          .ps-row:last-child { border-bottom: none; }
+          .ps-row:nth-child(odd) { background: #fafafa; }
+          .ps-row span:last-child { font-weight: 700; }
+          .ps-row.total { background: #0D1B2A !important; color: #fff; }
+          .ps-row.total span { color: #F0C040; font-weight: 800; }
+          .contract-signatures {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            margin-top: 3rem;
+            padding-top: 2rem;
+            border-top: 1px solid #ddd;
+          }
+          .sig-block { text-align: center; }
+          .sig-name  { font-weight: 700; font-size: 0.95rem; color: #0D1B2A; margin-bottom: 2rem; }
+          .sig-line  { height: 1px; background: #0D1B2A; margin-bottom: 0.5rem; }
+          .sig-date  { font-size: 0.8rem; color: #888; }
+          @media print {
+            body { padding: 1.5cm; }
+            button { display: none !important; }
+          }
+        </style>
+      </head>
+      <body>
+        <div class="print-header">
+          <span class="print-logo">نبراس</span>
+          <div class="print-title">${title}</div>
+          <div class="print-sub">منصة نبراس التعليمية للمنهج السوداني</div>
+        </div>
+        ${content}
+        <script>window.onload = function(){ window.print(); }<\/script>
+      </body>
+      </html>
+    `);
+    win.document.close();
+  });
+
+  contract.querySelector('.contract-body')?.appendChild(printBtn);
+});
+
+</script>
+</body>
+</html>
